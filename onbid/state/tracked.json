@@ -2611,6 +2611,32 @@
    "round": "1",
    "status": "낙찰",
    "track": "B"
+  },
+  {
+   "appraisal": 3500000,
+   "bid": 3360000,
+   "bidders": 1,
+   "feat": {
+    "breakeven": 4407782,
+    "call": "🔍 시세 비교 후 판단",
+    "cat": "자동차 / 승합차",
+    "comp_rate": 113.7,
+    "dist": 29,
+    "exp": 3581550,
+    "fails": 2,
+    "fuel": "경유",
+    "km": 100070,
+    "year": 2016
+   },
+   "lowest": 3150000,
+   "mng": "2026-1000-058871",
+   "name": "현대 중형차 그랜드스타렉스 2497cc",
+   "opened": "2026-12-16 10:00",
+   "rate": "106.67",
+   "reported": true,
+   "round": "1",
+   "status": "낙찰",
+   "track": "C"
   }
  ],
  "items": {
@@ -3222,16 +3248,16 @@
     "dev": 3,
     "dist": 58,
     "exit_cap": 3089196,
-    "exp": 5389091,
+    "exp": 5345239,
     "fails": 0,
     "grade": "높음",
     "natural": true,
-    "need_sell": 6016989,
+    "need_sell": 5971119,
     "road": false,
     "share": 0.2627450980392157
    },
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-09",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=1921259&onbidPbancNo=913421&pbctNo=10096505&pbctCdtnNo=6205901",
    "name": "충청남도 당진시 신평면 한정리 218-11",
    "open_dt": "2027-01-07 11:00:00",
@@ -3257,7 +3283,7 @@
     "road": false
    },
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=1909001&onbidPbancNo=911230&pbctNo=10096524&pbctCdtnNo=6258263",
    "name": "경기도 남양주시 화도읍 마석우리 18-23",
    "open_dt": "2026-12-24 11:00:00",
@@ -3482,7 +3508,7 @@
     "road": false
    },
    "first_seen": "2026-10-21",
-   "last_seen": "2026-12-09",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=1948385&onbidPbancNo=911274&pbctNo=10096551&pbctCdtnNo=6259445",
    "name": "경기도 김포시 통진읍 마송리 521-3 외 1필지 핵심프라자3 제지2층 제비202호",
    "open_dt": "2026-12-24 11:00:00",
@@ -3605,7 +3631,7 @@
     "road": false
    },
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=1970826&onbidPbancNo=913504&pbctNo=10096594&pbctCdtnNo=6276914",
    "name": "서울특별시 구로구 구로동 3-25 신도림테크노마트 제지하1층 제277호",
    "open_dt": "2027-01-07 11:00:00",
@@ -3916,7 +3942,7 @@
     "road": false
    },
    "first_seen": "2026-10-21",
-   "last_seen": "2026-12-09",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2004289&onbidPbancNo=913455&pbctNo=10096552&pbctCdtnNo=6207453",
    "name": "인천광역시 연수구 동춘동 810 파크빌 제지1층 제비01호",
    "open_dt": "2027-01-07 11:00:00",
@@ -4474,7 +4500,7 @@
    "appraisal": 6800000,
    "deadline": "2026-12-17 16:00",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0004&onbidCltrno=2022952&onbidPbancNo=918333&pbctNo=10129115&pbctCdtnNo=6317724",
    "name": "MX200P 외 표면실장기 외",
    "open_dt": "2026-12-18 10:00:00",
@@ -4733,7 +4759,7 @@
     "share": 0.25
    },
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2005604&onbidPbancNo=911230&pbctNo=10096524&pbctCdtnNo=6258269",
    "name": "경기도 광주시 곤지암읍 장심리 8-9",
    "open_dt": "2026-12-24 11:00:00",
@@ -4764,7 +4790,7 @@
     "share": 0.3333136094674556
    },
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2007119&onbidPbancNo=913477&pbctNo=10096525&pbctCdtnNo=6276636",
    "name": "경기도 광주시 문형동 579-36",
    "open_dt": "2027-01-07 11:00:00",
@@ -4793,7 +4819,7 @@
     "road": false
    },
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2007182&onbidPbancNo=913477&pbctNo=10096525&pbctCdtnNo=6276642",
    "name": "경기도 광주시 양벌동 249-15",
    "open_dt": "2027-01-07 11:00:00",
@@ -4824,7 +4850,7 @@
     "share": 0.25
    },
    "first_seen": "2026-10-21",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2012705&onbidPbancNo=913455&pbctNo=10096552&pbctCdtnNo=6276411",
    "name": "경기도 파주시 파주읍 봉서리 242-28 (공유지분 1,928,000분의 482,000)",
    "open_dt": "2027-01-07 11:00:00",
@@ -4855,16 +4881,16 @@
     "co": 1,
     "dist": 64,
     "exit_cap": 1309751,
-    "exp": 2611499,
+    "exp": 2590250,
     "fails": 0,
     "grade": "높음",
     "natural": false,
-    "need_sell": 3111627,
+    "need_sell": 3089401,
     "road": false,
     "share": 0.10080645161290322
    },
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-09",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2021364&onbidPbancNo=911294&pbctNo=10096593&pbctCdtnNo=6260976",
    "name": "경기도 포천시 신북면 심곡리 산113",
    "open_dt": "2026-12-24 11:00:00",
@@ -5038,7 +5064,7 @@
     "round": "1",
     "status": "유찰"
    },
-   "result_checked": "2026-12-15",
+   "result_checked": "2026-12-16",
    "track": "C",
    "type": "0002"
   },
@@ -5455,7 +5481,7 @@
    "appraisal": 200000,
    "deadline": "2026-12-18 18:00",
    "first_seen": "2026-10-11",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0012&onbidCltrno=2065832&onbidPbancNo=908137&pbctNo=10106915&pbctCdtnNo=6234462",
    "name": "부로바 금장",
    "open_dt": "2026-12-21 12:00:00",
@@ -5760,6 +5786,21 @@
    "track": "C",
    "type": "0002"
   },
+  "2026-1000-056983": {
+   "appraisal": 10273000,
+   "deadline": "2026-12-22 10:00",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0004&onbidCltrno=2070101&onbidPbancNo=912259&pbctNo=10116048&pbctCdtnNo=6270097",
+   "name": "사무가구 및 가구 작업용 의자 외 82종(세부내역 참조)",
+   "open_dt": "2026-12-23 11:00:00",
+   "price": 6163800,
+   "reported": [
+    "2026-12-16"
+   ],
+   "track": "B",
+   "type": "0003"
+  },
   "2026-1000-057512": {
    "appraisal": 4400000,
    "deadline": "2026-12-22 18:00",
@@ -5805,19 +5846,19 @@
    "appraisal": 6000000,
    "deadline": "2026-12-21 18:00",
    "feat": {
-    "breakeven": 6945387,
+    "breakeven": 6930188,
     "call": "🔍 시세 비교 후 판단",
     "cat": "자동차 / 승용차",
-    "comp_rate": 131.6,
+    "comp_rate": 131.3,
     "dist": 18,
-    "exp": 5698622,
+    "exp": 5685631,
     "fails": 5,
     "fuel": "하이브리드",
     "km": 51129,
     "year": 2012
    },
    "first_seen": "2026-10-28",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0002&cltrPrptDivCd=0004&onbidCltrno=2071145&onbidPbancNo=918932&pbctNo=10130433&pbctCdtnNo=6321975",
    "name": "현대 중형차 소나타 하이브리드 1999cc/150kwh",
    "open_dt": "2026-12-22 09:30:00",
@@ -5848,13 +5889,13 @@
   },
   "2026-1000-057936": {
    "appraisal": 3853000,
-   "deadline": "2026-12-15 10:00",
+   "deadline": "2026-12-22 10:00",
    "first_seen": "2026-11-10",
-   "last_seen": "2026-12-14",
-   "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0004&onbidCltrno=2071822&onbidPbancNo=914018&pbctNo=10120250&pbctCdtnNo=6286764",
+   "last_seen": "2026-12-16",
+   "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0004&onbidCltrno=2071822&onbidPbancNo=914018&pbctNo=10120251&pbctCdtnNo=6286765",
    "name": "전산기기류 디지털카메라 외 61종(세부내역 첨부파일 참조)",
-   "open_dt": "2026-12-16 11:00:00",
-   "price": 3082400,
+   "open_dt": "2026-12-23 11:00:00",
+   "price": 2697100,
    "reported": [
     "2026-11-10",
     "2026-11-16",
@@ -5862,7 +5903,8 @@
     "2026-11-30",
     "2026-12-02",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-16"
    ],
    "result": {
     "bid": null,
@@ -5873,7 +5915,7 @@
     "round": "7",
     "status": "취소"
    },
-   "result_checked": "2026-12-09",
+   "result_checked": "2026-12-16",
    "track": "B",
    "type": "0003"
   },
@@ -6058,6 +6100,7 @@
     "km": 100070,
     "year": 2016
    },
+   "final": true,
    "first_seen": "2026-11-20",
    "last_seen": "2026-12-14",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0002&cltrPrptDivCd=0004&onbidCltrno=2073548&onbidPbancNo=917912&pbctNo=10128212&pbctCdtnNo=6316161",
@@ -6069,15 +6112,15 @@
     "2026-12-14"
    ],
    "result": {
-    "bid": null,
-    "bidders": 0,
-    "lowest": 3500000,
-    "opened": "2026-12-07 10:00",
-    "rate": "0",
+    "bid": 3360000,
+    "bidders": 1,
+    "lowest": 3150000,
+    "opened": "2026-12-16 10:00",
+    "rate": "106.67",
     "round": "1",
-    "status": "유찰"
+    "status": "낙찰"
    },
-   "result_checked": "2026-12-09",
+   "result_checked": "2026-12-16",
    "track": "C",
    "type": "0002"
   },
@@ -6224,7 +6267,7 @@
     "road": false
    },
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-09",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2021616&onbidPbancNo=911274&pbctNo=10096551&pbctCdtnNo=6259459",
    "name": "인천광역시 옹진군 자월면 승봉리 784 동양콘도미니엄 제2층 제214호(공유지분 10분의 1)",
    "open_dt": "2026-12-24 11:00:00",
@@ -6371,7 +6414,7 @@
     "share": 0.1
    },
    "first_seen": "2026-11-23",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2018669&onbidPbancNo=911274&pbctNo=10096551&pbctCdtnNo=6259460",
    "name": "경기도 파주시 조리읍 장곡리 산49-45",
    "open_dt": "2026-12-24 11:00:00",
@@ -6540,7 +6583,7 @@
    "reported": [
     "2026-11-10"
    ],
-   "result_checked": "2026-12-15",
+   "result_checked": "2026-12-16",
    "track": "B",
    "type": "0003"
   },
@@ -6856,6 +6899,16 @@
    "reported": [
     "2026-12-14"
    ],
+   "result": {
+    "bid": null,
+    "bidders": 0,
+    "lowest": 3150000,
+    "opened": "2026-12-16 10:00",
+    "rate": "0",
+    "round": "3",
+    "status": "유찰"
+   },
+   "result_checked": "2026-12-16",
    "track": "C",
    "type": "0002"
   },
@@ -7319,16 +7372,16 @@
     "co": 4,
     "dist": 91,
     "exit_cap": 2664913,
-    "exp": 4731792,
+    "exp": 4688352,
     "fails": 0,
     "grade": "중간",
     "natural": true,
-    "need_sell": 5329454,
+    "need_sell": 5284016,
     "road": false,
     "share": 0.25
    },
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-09",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2028153&onbidPbancNo=911275&pbctNo=10096568&pbctCdtnNo=6259771",
    "name": "강원특별자치도 춘천시 북산면 추곡리 산64",
    "open_dt": "2026-12-24 11:00:00",
@@ -7636,19 +7689,19 @@
    "appraisal": 4000000,
    "deadline": "2026-12-17 18:00",
    "feat": {
-    "breakeven": 7054768,
+    "breakeven": 7039324,
     "call": "🔍 시세 비교 후 판단",
     "cat": "자동차 / 승용차",
-    "comp_rate": 131.6,
+    "comp_rate": 131.3,
     "dist": 20,
-    "exp": 5790400,
+    "exp": 5777200,
     "fails": 0,
     "fuel": "하이브리드",
     "km": 33318,
     "year": 2012
    },
    "first_seen": "2026-12-07",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0002&cltrPrptDivCd=0004&onbidCltrno=2088531&onbidPbancNo=917841&pbctNo=10128055&pbctCdtnNo=6315391",
    "name": "현대 중형차 아반떼 하이브리드 1,591cc",
    "open_dt": "2026-12-18 10:00:00",
@@ -7689,7 +7742,7 @@
    "appraisal": null,
    "deadline": "2026-12-18 18:00",
    "first_seen": "2026-12-07",
-   "last_seen": "2026-12-11",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0013&onbidCltrno=2088605&onbidPbancNo=917688&pbctNo=10127807&pbctCdtnNo=6314340",
    "name": "사무용 비품(pc, 가구등)",
    "open_dt": "2026-12-21 14:00:00",
@@ -7713,6 +7766,7 @@
     "2026-12-08",
     "2026-12-10"
    ],
+   "result_checked": "2026-12-16",
    "track": "B",
    "type": "0003"
   },
@@ -7736,7 +7790,7 @@
    "appraisal": null,
    "deadline": "2026-12-17 18:00",
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0013&onbidCltrno=2089291&onbidPbancNo=918288&pbctNo=10129027&pbctCdtnNo=6317659",
    "name": "사무용 비품",
    "open_dt": "2026-12-18 14:00:00",
@@ -7818,7 +7872,7 @@
    "appraisal": null,
    "deadline": "2026-12-22 18:00",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0004&onbidCltrno=2090205&onbidPbancNo=918823&pbctNo=10130175&pbctCdtnNo=6321494",
    "name": "정보화기기(노트북 59대, 데스크탑18대, 모니터 29대, 복합기 3대)",
    "open_dt": "2026-12-23 10:00:00",
@@ -7833,7 +7887,7 @@
    "appraisal": null,
    "deadline": "2026-12-29 16:00",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0013&onbidCltrno=2090603&onbidPbancNo=919164&pbctNo=10130844&pbctCdtnNo=6322789",
    "name": "15ZD95P-GX56K 노트북",
    "open_dt": "2026-12-30 10:00:00",
@@ -7848,7 +7902,7 @@
    "appraisal": null,
    "deadline": "2026-12-29 16:00",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0013&onbidCltrno=2090605&onbidPbancNo=919182&pbctNo=10130851&pbctCdtnNo=6322796",
    "name": "15-fd1156TU 노트북",
    "open_dt": "2026-12-30 10:00:00",
@@ -7863,7 +7917,7 @@
    "appraisal": null,
    "deadline": "2026-12-29 16:00",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0013&onbidCltrno=2090606&onbidPbancNo=919183&pbctNo=10130854&pbctCdtnNo=6322799",
    "name": "NT750XEW 노트북",
    "open_dt": "2026-12-30 10:00:00",
@@ -7895,6 +7949,135 @@
    "price": 3500000,
    "reported": [
     "2026-12-15"
+   ],
+   "track": "C",
+   "type": "0002"
+  },
+  "2026-1200-070493": {
+   "appraisal": 3500000,
+   "deadline": "2026-12-21 16:00",
+   "feat": {
+    "breakeven": 4876650,
+    "call": "🔍 시세 비교 후 판단",
+    "cat": "자동차 / 승합차",
+    "comp_rate": 114.6,
+    "dist": 4,
+    "exp": 4011000,
+    "fails": 0,
+    "fuel": "경유",
+    "km": 196865,
+    "year": 2015
+   },
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0002&cltrPrptDivCd=0004&onbidCltrno=2091335&onbidPbancNo=919493&pbctNo=10131536&pbctCdtnNo=6326138",
+   "name": "기아 중형 승합 오텍카니발 장애인차 2199cc",
+   "open_dt": "2026-12-22 10:00:00",
+   "price": 3500000,
+   "reported": [
+    "2026-12-16"
+   ],
+   "track": "C",
+   "type": "0002"
+  },
+  "2026-1200-070499": {
+   "appraisal": 3500000,
+   "deadline": "2026-12-21 16:00",
+   "feat": {
+    "breakeven": 4876650,
+    "call": "🔍 시세 비교 후 판단",
+    "cat": "자동차 / 승합차",
+    "comp_rate": 114.6,
+    "dist": 4,
+    "exp": 4011000,
+    "fails": 0,
+    "fuel": "경유",
+    "km": 223548,
+    "year": 2015
+   },
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0002&cltrPrptDivCd=0004&onbidCltrno=2091347&onbidPbancNo=919571&pbctNo=10131751&pbctCdtnNo=6326143",
+   "name": "기아 중형 승합 오텍카니발 장애인차 2199cc",
+   "open_dt": "2026-12-22 10:00:00",
+   "price": 3500000,
+   "reported": [
+    "2026-12-16"
+   ],
+   "track": "C",
+   "type": "0002"
+  },
+  "2026-1200-070511": {
+   "appraisal": 3500000,
+   "deadline": "2026-12-21 16:00",
+   "feat": {
+    "breakeven": 5536750,
+    "call": "🔍 시세 비교 후 판단",
+    "cat": "자동차 / 승합차",
+    "dist": 4,
+    "fails": 0,
+    "fuel": "경유",
+    "km": 175358,
+    "year": 2015
+   },
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0002&cltrPrptDivCd=0004&onbidCltrno=2091391&onbidPbancNo=919589&pbctNo=10131771&pbctCdtnNo=6326162",
+   "name": "기아 중형 승합 창림카니발 장애인차 2199cc",
+   "open_dt": "2026-12-22 10:00:00",
+   "price": 3500000,
+   "reported": [
+    "2026-12-16"
+   ],
+   "track": "C",
+   "type": "0002"
+  },
+  "2026-1200-070523": {
+   "appraisal": 3500000,
+   "deadline": "2026-12-21 16:00",
+   "feat": {
+    "breakeven": 5536750,
+    "call": "🔍 시세 비교 후 판단",
+    "cat": "자동차 / 승합차",
+    "dist": 4,
+    "fails": 0,
+    "fuel": "경유",
+    "km": 188501,
+    "year": 2015
+   },
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0002&cltrPrptDivCd=0004&onbidCltrno=2091421&onbidPbancNo=919590&pbctNo=10131772&pbctCdtnNo=6326163",
+   "name": "기아 중형 승합 창림카니발 장애인차 2199cc",
+   "open_dt": "2026-12-22 10:00:00",
+   "price": 3500000,
+   "reported": [
+    "2026-12-16"
+   ],
+   "track": "C",
+   "type": "0002"
+  },
+  "2026-1200-070541": {
+   "appraisal": 3500000,
+   "deadline": "2026-12-21 16:00",
+   "feat": {
+    "breakeven": 5536750,
+    "call": "🔍 시세 비교 후 판단",
+    "cat": "자동차 / 승합차",
+    "dist": 4,
+    "fails": 0,
+    "fuel": "경유",
+    "km": 178032,
+    "year": 2015
+   },
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0002&cltrPrptDivCd=0004&onbidCltrno=2091446&onbidPbancNo=919591&pbctNo=10131773&pbctCdtnNo=6326164",
+   "name": "기아 중형 승합 창림카니발 장애인차 2199cc",
+   "open_dt": "2026-12-22 10:00:00",
+   "price": 3500000,
+   "reported": [
+    "2026-12-16"
    ],
    "track": "C",
    "type": "0002"
@@ -8150,7 +8333,7 @@
     "road": false
    },
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-09",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2037630&onbidPbancNo=911294&pbctNo=10096593&pbctCdtnNo=6260980",
    "name": "서울특별시 중구 을지로6가 18-185 외 3필지 밀리오레 제지하2층 제294호",
    "open_dt": "2026-12-24 11:00:00",
@@ -8176,7 +8359,7 @@
     "road": false
    },
    "first_seen": "2026-11-25",
-   "last_seen": "2026-12-09",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2037098&onbidPbancNo=911294&pbctNo=10096593&pbctCdtnNo=6260978",
    "name": "서울특별시 중구 을지로6가 18-185 외 3필지 밀리오레 제지하2층 제295호",
    "open_dt": "2026-12-24 11:00:00",
@@ -8197,16 +8380,16 @@
     "co": 12,
     "dist": 91,
     "exit_cap": 1030795,
-    "exp": 2232172,
+    "exp": 2159232,
     "fails": 0,
     "grade": "중간",
     "natural": false,
-    "need_sell": 2714851,
+    "need_sell": 2638556,
     "road": false,
     "share": 0.04906995321237019
    },
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-09",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0001&cltrPrptDivCd=0007&onbidCltrno=2037199&onbidPbancNo=913451&pbctNo=10096569&pbctCdtnNo=6276051",
    "name": "강원특별자치도 춘천시 동내면 거두리 산77-11",
    "open_dt": "2027-01-07 11:00:00",
@@ -8560,7 +8743,7 @@
    "appraisal": 993000,
    "deadline": "2026-12-23 17:00",
    "first_seen": "2026-10-23",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0007&onbidCltrno=2057064&onbidPbancNo=911254&pbctNo=10096504&pbctCdtnNo=6251866",
    "name": "꽃모양 금반지 1개",
    "open_dt": "2026-12-24 11:00:00",
@@ -8576,7 +8759,7 @@
    "appraisal": 4860000,
    "deadline": "2026-12-23 17:00",
    "first_seen": "2026-10-23",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0007&onbidCltrno=2057088&onbidPbancNo=911254&pbctNo=10096504&pbctCdtnNo=6251872",
    "name": "금목걸이 1개",
    "open_dt": "2026-12-24 11:00:00",
@@ -8592,7 +8775,7 @@
    "appraisal": 866000,
    "deadline": "2026-12-23 17:00",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0007&onbidCltrno=2057090&onbidPbancNo=911254&pbctNo=10096504&pbctCdtnNo=6251873",
    "name": "민무늬 금반지 1개",
    "open_dt": "2026-12-24 11:00:00",
@@ -8608,7 +8791,7 @@
    "appraisal": 1625000,
    "deadline": "2026-12-23 17:00",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-16",
    "link": "https://www.onbid.co.kr/op/cltrpbancinf/cltrdtl/CltrDtlController/mvmnCltrDtl.do?cltrScrnGrpCd=0003&cltrPrptDivCd=0007&onbidCltrno=2057091&onbidPbancNo=911254&pbctNo=10096504&pbctCdtnNo=6251874",
    "name": "금팔찌 1개",
    "open_dt": "2026-12-24 11:00:00",
@@ -8642,7 +8825,7 @@
     "2026-12-02",
     "2026-12-10"
    ],
-   "result_checked": "2026-12-15",
+   "result_checked": "2026-12-16",
    "track": "C",
    "type": "0002"
   },
