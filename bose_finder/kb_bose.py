@@ -127,10 +127,24 @@ def main():
                     break
                 print("   아직 모은 매물이 없습니다. 모델을 검색한 뒤 'SM3'처럼 입력하세요.")
                 continue
-            params = params_from_url(page.url)
+            params = {}
+            urls = []
+            for pg_ in ctx.pages:
+                try:
+                    u = pg_.evaluate("location.href")
+                except Exception:  # noqa: BLE001
+                    u = pg_.url
+                urls.append(u)
+                if "makerCode" in u:
+                    params = params_from_url(u)
+                    page = pg_
+                    break
             print("   검색 조건:", params)
             if "makerCode" not in params:
-                print("   !! 주소에 검색 조건이 없습니다. 목록을 먼저 띄워 주세요.")
+                print("   !! 브라우저 주소에서 검색 조건(makerCode)을 못 찾았습니다. 현재 열린 주소:")
+                for u in urls:
+                    print("     ", u)
+                print("   -> 브라우저에서 르노코리아 > SM3 > 세대를 클릭해 목록이 보이게 한 뒤 다시 입력하세요.")
                 continue
             lp = ctx.new_page()
             got = fetch_list(lp, params)
