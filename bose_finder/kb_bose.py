@@ -102,7 +102,8 @@ def scrape_detail(page, seq):
           return [...s];
         }"""
     )
-    return title, text, [u for u in imgs if not BAD_IMG.search(u)]
+    imgs = [u for u in imgs if "/IMG/carimg/" in u and not BAD_IMG.search(u)]
+    return title, text, imgs
 
 
 def main():
@@ -153,13 +154,16 @@ def main():
             if len(text) < 300 or "carSeq=" not in page.url:
                 print(f"[{n}/{len(seqs)}] {seq} 열리지 않음 - 건너뜀")
                 continue
+            if EXCLUDE_RE.search(title) or "가솔린" not in title:
+                print(f"[{n}/{len(seqs)}] {seq} 연료 제외: {title[:40]}")
+                continue
             hit = BOSE_RE.search(text)
             snippet = ""
             if hit:
                 s = max(0, hit.start() - 40)
                 snippet = text[s: hit.end() + 40].replace("\n", " ")
             rows.append({
-                "carSeq": seq, "모델": label, "목록정보": ltxt,
+                "carSeq": seq, "모델": label, "제목": title, "목록정보": ltxt,
                 "BOSE문구": "Y" if hit else "", "문구주변": snippet,
                 "사진수": len(imgs), "링크": DETAIL_URL.format(seq), "imgs": imgs,
             })
@@ -170,7 +174,7 @@ def main():
         br.close()
 
     rows.sort(key=lambda r: (r["BOSE문구"] != "Y", r["carSeq"]))
-    cols = ["carSeq", "모델", "BOSE문구", "문구주변", "사진수", "목록정보", "링크"]
+    cols = ["carSeq", "모델", "제목", "BOSE문구", "문구주변", "사진수", "목록정보", "링크"]
     with open("kb_bose_results.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
