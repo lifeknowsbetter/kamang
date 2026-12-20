@@ -4,3 +4,5 @@ report.md
 raw.json
 out/
 node_modules/
+bose_finder/__pycache__/
+bose_finder/crops/
