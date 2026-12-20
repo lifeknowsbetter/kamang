@@ -79,6 +79,10 @@ def fetch_list(lp, params, max_pages=80):
         )
         new = {k: v for k, v in items.items() if k not in found}
         print(f"   page {pg}: 링크 {len(items)}개, 새 매물 {len(new)}개")
+        if pg == 1 and not items:
+            body = (lp.evaluate("document.body ? document.body.innerText : ''") or "")[:150]
+            print(f"   !! 목록이 비어 있습니다. 응답 내용: {body!r}")
+            print("   -> KB가 일시 차단했을 수 있습니다. 5~10분 쉰 뒤 다시 실행하세요.")
         if not new:
             break
         found.update(new)
@@ -115,7 +119,7 @@ def scrape_detail(page, seq):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-cars", type=int, default=400)
-    ap.add_argument("--cdp", default="http://localhost:9222", help="내 Chrome 의 디버그 주소")
+    ap.add_argument("--cdp", default="http://127.0.0.1:9222", help="내 Chrome 의 디버그 주소")
     ap.add_argument("--all-grades", action="store_true", help="LE/RE 외 등급도 포함")
     ap.add_argument("--keep-pe", action="store_true", help="PE 등급도 포함")
     args = ap.parse_args()
