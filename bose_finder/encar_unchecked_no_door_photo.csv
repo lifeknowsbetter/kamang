@@ -1,12 +1,4 @@
 ﻿모델,등급,연식,주행km,가격(만원),엔카 링크
-SM3 Z.E.,RE,2020.11,73742,1050,https://fem.encar.com/cars/detail/36034492
-SM3 Z.E.,RE,2019.10,108756,21,https://fem.encar.com/cars/detail/42861968
-SM3 Z.E.,RE,2019.09,105000,700,https://fem.encar.com/cars/detail/43294840
-SM3 Z.E.,RE,2019.07,130159,700,https://fem.encar.com/cars/detail/41503939
-SM3 Z.E.,RE,2018.06,74441,699,https://fem.encar.com/cars/detail/42259711
-SM3 Z.E.,SE,2018.04,91879,599,https://fem.encar.com/cars/detail/42305899
-SM3 Z.E.,RE,2017.09,25578,630,https://fem.encar.com/cars/detail/41542196
-SM3 Z.E.,SE,2017.04,49474,570,https://fem.encar.com/cars/detail/41343274
 SM3 네오,LE,2019.07,78415,630,https://fem.encar.com/cars/detail/40644946
 SM3 네오,PE,2019.06,33106,570,https://fem.encar.com/cars/detail/43180060
 SM3 네오,PE,2019.02,100093,330,https://fem.encar.com/cars/detail/42358259
@@ -94,7 +86,6 @@ SM3 네오,RE,2014.06,91720,360,https://fem.encar.com/cars/detail/43062972
 SM3 네오,SE 플러스,2014.05,116098,290,https://fem.encar.com/cars/detail/43362921
 SM3 네오,SE,2014.05,129747,350,https://fem.encar.com/cars/detail/43065534
 SM5 노바,클래식,2019.10,103602,650,https://fem.encar.com/cars/detail/38288295
-SM5 노바,LPLi 택시렌터카 고급형,2018.08,204367,330,https://fem.encar.com/cars/detail/41487458
 SM5 노바,클래식,2018.03,137911,330,https://fem.encar.com/cars/detail/42786867
 SM5 노바,클래식,2018.03,197671,380,https://fem.encar.com/cars/detail/39873008
 SM5 노바,클래식,2018.03,103259,630,https://fem.encar.com/cars/detail/42222669
@@ -103,42 +94,28 @@ SM5 노바,클래식,2018.01,98795,530,https://fem.encar.com/cars/detail/4316341
 SM5 노바,클래식,2017.11,69449,590,https://fem.encar.com/cars/detail/42204352
 SM5 노바,클래식,2017.10,168460,320,https://fem.encar.com/cars/detail/42730908
 SM5 노바,클래식,2017.06,31000,570,https://fem.encar.com/cars/detail/43209832
-SM5 노바,LPLi 택시렌터카 고급형,2017.06,134450,450,https://fem.encar.com/cars/detail/41321105
 SM5 노바,클래식,2017.03,47863,550,https://fem.encar.com/cars/detail/43018331
-SM5 노바,LPLi 택시렌터카 고급형,2016.11,131682,430,https://fem.encar.com/cars/detail/41254461
-SM5 노바,LPLi 택시렌터카 최고급형,2016.10,217613,275,https://fem.encar.com/cars/detail/43131341
 SM5 노바,클래식,2016.08,110690,349,https://fem.encar.com/cars/detail/41838877
-SM5 노바,LPLi 택시렌터카 고급형,2016.03,131831,390,https://fem.encar.com/cars/detail/43344658
-SM5 노바,LPLi 택시렌터카 고급형,2016.02,169219,360,https://fem.encar.com/cars/detail/42825550
 SM5 노바,LE,2016.01,139238,340,https://fem.encar.com/cars/detail/42319025
-SM5 노바,LPLi RE,2015.11,178262,350,https://fem.encar.com/cars/detail/42987779
 SM5 노바,디젤 D,2015.10,121694,330,https://fem.encar.com/cars/detail/42980924
-SM5 노바,LPLi RE,2015.10,178000,350,https://fem.encar.com/cars/detail/42650810
 SM5 노바,SE,2015.08,114955,300,https://fem.encar.com/cars/detail/40584510
-SM5 노바,LPLi 택시렌터카 최고급형,2015.07,55537,580,https://fem.encar.com/cars/detail/42133753
 SM5 노바,LE,2015.07,84235,380,https://fem.encar.com/cars/detail/43149723
 SM5 노바,PE,2015.07,159662,319,https://fem.encar.com/cars/detail/42359583
-SM5 노바,LPLi RE,2015.06,167349,420,https://fem.encar.com/cars/detail/41845241
 SM5 노바,LE,2015.06,229449,219,https://fem.encar.com/cars/detail/43295346
 SM5 노바,PE,2015.06,112809,299,https://fem.encar.com/cars/detail/41822640
 SM5 노바,1.6 TCE,2015.05,152633,380,https://fem.encar.com/cars/detail/41647134
 SM5 노바,디젤 D 프리미엄,2015.05,135488,340,https://fem.encar.com/cars/detail/43007683
 SM5 노바,SE,2015.05,178431,280,https://fem.encar.com/cars/detail/43179726
 SM5 노바,LE,2015.04,62000,590,https://fem.encar.com/cars/detail/40935177
-SM5 노바,LPLi RE,2015.04,150000,369,https://fem.encar.com/cars/detail/42423186
 SM5 노바,디젤 D,2015.04,96459,499,https://fem.encar.com/cars/detail/42470305
 SM5 노바,SE,2015.03,67817,660,https://fem.encar.com/cars/detail/37503247
 SM5 노바,LE,2015.03,183438,270,https://fem.encar.com/cars/detail/41791679
 SM5 노바,SE,2015.03,87174,380,https://fem.encar.com/cars/detail/43375748
 SM5 노바,디젤 D,2015.03,126119,330,https://fem.encar.com/cars/detail/43086705
 SM5 노바,RE,2015.03,121487,360,https://fem.encar.com/cars/detail/34874052
-SM5 노바,LPLi 택시렌터카 고급형,2015.02,127173,320,https://fem.encar.com/cars/detail/42879923
 SM5 노바,디젤 D,2015.02,115766,430,https://fem.encar.com/cars/detail/41605908
 SM5 노바,RE,2015.02,94925,570,https://fem.encar.com/cars/detail/42802422
 SM5 노바,디젤 D 프리미엄,2015.02,175000,230,https://fem.encar.com/cars/detail/42580654
-SM5 노바,LPLi LE,2015.01,140379,390,https://fem.encar.com/cars/detail/42156240
-SM5 노바,LPLi RE,2015.01,81453,540,https://fem.encar.com/cars/detail/40878140
-SM5 노바,LPLi RE,2015.01,81453,540,https://fem.encar.com/cars/detail/40865718
 SM5 노바,1.6 TCE,2013.09,191000,150,https://fem.encar.com/cars/detail/42067653
 SM5 뉴 임프레션,LE 익스클루시브,2009.12,75706,268,https://fem.encar.com/cars/detail/41798598
 SM5 뉴 임프레션,LE 익스클루시브,2009.09,132163,220,https://fem.encar.com/cars/detail/40893878
@@ -242,13 +219,9 @@ SM5 뉴 임프레션,LE 익스클루시브,2009.04,141275,170,https://fem.encar.
 뉴SM3,LE 플러스,2009.07,22100,320,https://fem.encar.com/cars/detail/43376873
 뉴SM3,LE 익스클루시브,2009.07,90587,250,https://fem.encar.com/cars/detail/42418588
 뉴SM5 플래티넘,1.6 TCE,2015.05,66767,499,https://fem.encar.com/cars/detail/42422262
-뉴SM5 플래티넘,LPLI 택시렌터카 고급형,2014.12,113596,299,https://fem.encar.com/cars/detail/43342170
-뉴SM5 플래티넘,LPLi RE,2014.12,143319,350,https://fem.encar.com/cars/detail/43149323
 뉴SM5 플래티넘,LE,2014.12,159598,300,https://fem.encar.com/cars/detail/43360198
-뉴SM5 플래티넘,LPLi LE,2014.10,96995,390,https://fem.encar.com/cars/detail/43171670
 뉴SM5 플래티넘,SE,2014.10,133000,330,https://fem.encar.com/cars/detail/42576090
 뉴SM5 플래티넘,디젤 D 스페셜,2014.09,147404,270,https://fem.encar.com/cars/detail/41299844
-뉴SM5 플래티넘,LPLi LE,2014.09,115062,290,https://fem.encar.com/cars/detail/40948460
 뉴SM5 플래티넘,RE,2014.09,100929,230,https://fem.encar.com/cars/detail/39884886
 뉴SM5 플래티넘,디젤 D 스페셜,2014.09,182330,200,https://fem.encar.com/cars/detail/42579839
 뉴SM5 플래티넘,SE,2014.09,66369,420,https://fem.encar.com/cars/detail/41685997
@@ -256,13 +229,11 @@ SM5 뉴 임프레션,LE 익스클루시브,2009.04,141275,170,https://fem.encar.
 뉴SM5 플래티넘,LE,2014.08,129622,299,https://fem.encar.com/cars/detail/41756884
 뉴SM5 플래티넘,디젤 D,2014.07,148049,199,https://fem.encar.com/cars/detail/43231004
 뉴SM5 플래티넘,LE,2014.07,116868,330,https://fem.encar.com/cars/detail/43323041
-뉴SM5 플래티넘,LPLi LE,2014.06,167896,199,https://fem.encar.com/cars/detail/42784931
 뉴SM5 플래티넘,LE,2014.05,128000,250,https://fem.encar.com/cars/detail/43101295
 뉴SM5 플래티넘,LE,2014.05,162225,240,https://fem.encar.com/cars/detail/42845072
 뉴SM5 플래티넘,SE,2014.04,111992,330,https://fem.encar.com/cars/detail/42718443
 뉴SM5 플래티넘,LE,2014.03,64182,340,https://fem.encar.com/cars/detail/41739257
 뉴SM5 플래티넘,RE,2014.03,184303,220,https://fem.encar.com/cars/detail/43239198
-뉴SM5 플래티넘,LPLi LE,2014.03,145601,269,https://fem.encar.com/cars/detail/43378170
 뉴SM5 플래티넘,1.6 TCE,2014.02,94997,480,https://fem.encar.com/cars/detail/40715914
 뉴SM5 플래티넘,1.6 TCE,2014.01,101442,380,https://fem.encar.com/cars/detail/41015529
 뉴SM5 플래티넘,SE,2014.01,107374,250,https://fem.encar.com/cars/detail/40849297
@@ -273,24 +244,19 @@ SM5 뉴 임프레션,LE 익스클루시브,2009.04,141275,170,https://fem.encar.
 뉴SM5 플래티넘,SE,2013.12,59595,350,https://fem.encar.com/cars/detail/42843980
 뉴SM5 플래티넘,1.6 TCE,2013.12,121260,330,https://fem.encar.com/cars/detail/43084199
 뉴SM5 플래티넘,RE,2013.11,91819,370,https://fem.encar.com/cars/detail/41382395
-뉴SM5 플래티넘,LPLi RE,2013.11,233199,200,https://fem.encar.com/cars/detail/40321521
 뉴SM5 플래티넘,LE,2013.11,155383,270,https://fem.encar.com/cars/detail/42030541
 뉴SM5 플래티넘,SE,2013.11,57240,370,https://fem.encar.com/cars/detail/43204118
 뉴SM5 플래티넘,1.6 TCE,2013.09,315580,160,https://fem.encar.com/cars/detail/41198699
 뉴SM5 플래티넘,1.6 TCE,2013.09,132000,180,https://fem.encar.com/cars/detail/43241736
-뉴SM5 플래티넘,LPLi RE,2013.09,128050,490,https://fem.encar.com/cars/detail/41191596
 뉴SM5 플래티넘,SE 플러스,2013.08,119503,300,https://fem.encar.com/cars/detail/43282644
 뉴SM5 플래티넘,SE,2013.07,125318,285,https://fem.encar.com/cars/detail/41058566
-뉴SM5 플래티넘,LPLi RE,2013.06,194891,280,https://fem.encar.com/cars/detail/42360023
 뉴SM5 플래티넘,LE,2013.05,105983,320,https://fem.encar.com/cars/detail/41679429
 뉴SM5 플래티넘,LE,2013.05,105983,320,https://fem.encar.com/cars/detail/41676945
-뉴SM5 플래티넘,LPLi RE,2013.04,103345,300,https://fem.encar.com/cars/detail/40086826
 뉴SM5 플래티넘,LE,2013.04,96504,220,https://fem.encar.com/cars/detail/40757764
 뉴SM5 플래티넘,SE 플러스,2013.04,148000,270,https://fem.encar.com/cars/detail/43191077
 뉴SM5 플래티넘,SE 플러스,2013.04,162747,219,https://fem.encar.com/cars/detail/42588365
 뉴SM5 플래티넘,SE,2013.03,155818,250,https://fem.encar.com/cars/detail/42624421
 뉴SM5 플래티넘,SE,2013.03,155818,250,https://fem.encar.com/cars/detail/41424948
-뉴SM5 플래티넘,LPLi SE 플러스,2013.03,129392,350,https://fem.encar.com/cars/detail/41826625
 뉴SM5 플래티넘,SE 플러스,2013.02,91292,299,https://fem.encar.com/cars/detail/43084964
 뉴SM5 플래티넘,SE,2013.02,125444,250,https://fem.encar.com/cars/detail/41538337
 뉴SM5 플래티넘,SE 플러스,2013.01,109000,240,https://fem.encar.com/cars/detail/42568116
@@ -298,12 +264,8 @@ SM5 뉴 임프레션,LE 익스클루시브,2009.04,141275,170,https://fem.encar.
 뉴SM5 플래티넘,LE,2013.01,121345,250,https://fem.encar.com/cars/detail/43145631
 뉴SM5 플래티넘,LE,2013.01,90000,199,https://fem.encar.com/cars/detail/43021530
 뉴SM5 플래티넘,LE,2013.01,133895,220,https://fem.encar.com/cars/detail/42478681
-뉴SM5 플래티넘,LPLI 택시렌터카 고급형,2013.01,196849,140,https://fem.encar.com/cars/detail/43052886
-뉴SM5 플래티넘,LPLi RE,2012.12,136000,290,https://fem.encar.com/cars/detail/43304571
-뉴SM5 플래티넘,LPLi LE,2012.12,81820,269,https://fem.encar.com/cars/detail/43102094
 뉴SM5(신형),LE,2012.11,150000,260,https://fem.encar.com/cars/detail/42310266
 뉴SM5(신형),SE 플러스,2012.10,42309,350,https://fem.encar.com/cars/detail/43287372
-뉴SM5(신형),LPLI LE,2012.05,161000,399,https://fem.encar.com/cars/detail/43371475
 뉴SM5(신형),SE,2012.05,97200,300,https://fem.encar.com/cars/detail/41180679
 뉴SM5(신형),SE,2012.01,122687,269,https://fem.encar.com/cars/detail/42257544
 뉴SM5(신형),LE,2012.01,122210,190,https://fem.encar.com/cars/detail/43345047
@@ -314,12 +276,10 @@ SM5 뉴 임프레션,LE 익스클루시브,2009.04,141275,170,https://fem.encar.
 뉴SM5(신형),RE,2011.04,182000,220,https://fem.encar.com/cars/detail/43107369
 뉴SM5(신형),SE 블랙,2011.03,144502,190,https://fem.encar.com/cars/detail/40792951
 뉴SM5(신형),LE,2011.01,166885,190,https://fem.encar.com/cars/detail/43060154
-뉴SM5(신형),LPLI LE,2011.01,153000,175,https://fem.encar.com/cars/detail/43140418
 뉴SM5(신형),SE 플러스,2010.12,176815,170,https://fem.encar.com/cars/detail/43351400
 뉴SM5(신형),SE 플러스,2010.11,145731,190,https://fem.encar.com/cars/detail/40423042
 뉴SM5(신형),LE,2010.11,130000,200,https://fem.encar.com/cars/detail/43329049
 뉴SM5(신형),LE,2010.10,109943,250,https://fem.encar.com/cars/detail/36402277
-뉴SM5(신형),LPLI SE,2010.09,101076,239,https://fem.encar.com/cars/detail/41727380
 뉴SM5(신형),SE 플러스,2010.08,123652,189,https://fem.encar.com/cars/detail/43287411
 뉴SM5(신형),SE 플러스,2010.07,113318,250,https://fem.encar.com/cars/detail/39845889
 뉴SM5(신형),RE,2010.07,182081,260,https://fem.encar.com/cars/detail/43205709
@@ -329,7 +289,6 @@ SM5 뉴 임프레션,LE 익스클루시브,2009.04,141275,170,https://fem.encar.
 뉴SM5(신형),XE,2010.06,128187,200,https://fem.encar.com/cars/detail/42839259
 뉴SM5(신형),SE 플러스,2010.05,179993,150,https://fem.encar.com/cars/detail/40075419
 뉴SM5(신형),SE 플러스,2010.05,47841,250,https://fem.encar.com/cars/detail/43344536
-뉴SM5(신형),LPLI LE,2010.05,148836,230,https://fem.encar.com/cars/detail/43051131
 뉴SM5(신형),SE 블랙,2010.04,150000,190,https://fem.encar.com/cars/detail/39235822
 뉴SM5(신형),SE 플러스,2010.01,49420,290,https://fem.encar.com/cars/detail/41639609
 뉴SM5(신형),SE 플러스,2010.01,85352,270,https://fem.encar.com/cars/detail/39957329
