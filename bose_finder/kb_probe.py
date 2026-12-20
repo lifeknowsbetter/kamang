@@ -82,7 +82,11 @@ def main():
             if "kbchachacha" in u and not re.search(r"\.(png|jpg|gif|css|js|svg|woff)", u):
                 log(" ", m, u, "|", ct, "|", (body or "")[:200])
 
-        seq = input("\n[2단계] 상세 페이지를 열 매물 번호(carSeq, 예: 27959587)를 입력하고 Enter: ").strip()
+        seq = input("\n[2단계] 상세 페이지를 열 매물 번호(carSeq)를 입력하고 Enter. 비워 두면 자동 선택: ").strip()
+        if not seq.isdigit():
+            seqs = sorted({SEQ.search(l["href"]).group(1) for l in links if SEQ.search(l["href"])}, key=int, reverse=True)
+            seq = seqs[0] if seqs else "27959587"
+            log("(번호 입력 없음 -> 자동 선택:", seq, ")")
         reqs.clear()
         page.goto(DETAIL.format(seq), wait_until="networkidle", timeout=60000)
         page.wait_for_timeout(2500)
