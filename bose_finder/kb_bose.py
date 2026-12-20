@@ -123,7 +123,10 @@ def main():
             label = input("\n[검색] 브라우저에서 모델/세대를 선택해 목록이 뜨면 모델명(SM3 또는 SM5)을 "
                           "입력하고 Enter (모두 끝났으면 그냥 Enter): ").strip()
             if not label:
-                break
+                if cars:
+                    break
+                print("   아직 모은 매물이 없습니다. 모델을 검색한 뒤 'SM3'처럼 입력하세요.")
+                continue
             params = params_from_url(page.url)
             print("   검색 조건:", params)
             if "makerCode" not in params:
