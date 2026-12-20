@@ -104,6 +104,9 @@ def scrape_detail(page, seq):
         }"""
     )
     imgs = [u for u in imgs if "/IMG/carimg/" in u and not BAD_IMG.search(u)]
+    if not imgs:  # 보조: 페이지 소스에서 직접 찾기
+        src = page.content()
+        imgs = list(dict.fromkeys(re.findall(r"https?://img\.kbchachacha\.com/IMG/carimg/[^\"'\s)]+\.jpe?g", src)))
     return title, text, imgs
 
 
@@ -126,7 +129,7 @@ def main():
             ctx = br.new_context(locale="ko-KR", viewport={"width": 1280, "height": 720})
         def _block(route):
             r = route.request
-            if r.resource_type in ("image", "media", "font") or any(
+            if r.resource_type in ("media", "font") or any(
                     d in r.url for d in ("google", "doubleclick", "facebook", "naver", "kakao")):
                 return route.abort()
             return route.continue_()
@@ -169,7 +172,7 @@ def main():
 
         page.close()
         page = ctx.new_page()
-        page.route("**/*", _block)  # 상세 단계에서는 사진 로딩을 막아 속도 향상(주소만 필요)
+        page.route("**/*", _block)  # 광고/폰트/미디어만 차단
         seqs = list(cars)[: args.max_cars]
         print(f"\n상세 확인 대상: {len(seqs)}대")
         rows = []
