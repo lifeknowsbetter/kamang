@@ -11,7 +11,11 @@
 """
 import argparse, csv, json, re, sys, time, concurrent.futures as cf
 from pathlib import Path
-import cv2, numpy as np, requests
+import requests
+try:
+    import cv2, numpy as np
+except ImportError:  # 사진 판정은 못 하지만 검색·상세 조회는 가능
+    cv2 = np = None
 
 HERE = Path(__file__).parent
 UA = {"User-Agent": "Mozilla/5.0", "Referer": "https://www.encar.com/"}
@@ -19,7 +23,7 @@ LIST_URL = "https://api.encar.com/search/car/list/general"
 DETAIL_URL = "https://api.encar.com/v1/readside/vehicle/{id}"
 PHOTO_BASE = "https://ci.encar.com"
 TEXT_RE = re.compile(r"보스|bose", re.I)
-TEMPLATE = cv2.imread(str(HERE / "bose_logo_template.png"), cv2.IMREAD_GRAYSCALE)
+TEMPLATE = cv2.imread(str(HERE / "bose_logo_template.png"), cv2.IMREAD_GRAYSCALE) if cv2 else None
 
 
 def get(url, **kw):
@@ -35,20 +39,47 @@ def get(url, **kw):
 
 
 def search(model, year_from, limit_per_page=50, max_cars=500):
-    q = (f"(And.Hidden.N._.CarType.Y._.Manufacturer.르노삼성._.ModelGroup.{model}._."
-         f"Year.range({year_from}00..).)")
-    out, offset = [], 0
-    while offset < max_cars:
-        r = get(LIST_URL, params={"count": "true", "q": q,
-                                  "sr": f"|ModifiedDate|{offset}|{limit_per_page}"})
-        if not r:
+    # 엔카 제조사명은 현재 '르노코리아(삼성)'. 연식 범위 조건은 API가 400을 내서 받아온 뒤 거름.
+    q = f"(And.Hidden.N._.CarType.Y._.(C.Manufacturer.르노코리아(삼성)._.ModelGroup.{model}.))"
+    # 페이지를 넘기는 사이 매물 순서가 바뀌면 중복·누락이 생겨서, 정렬을 바꿔 가며 합침
+    seen, total = {}, None
+    for sort in ("ModifiedDate", "PriceAsc", "MileageAsc"):
+        offset = 0
+        while total is None or offset < total:
+            r = get(LIST_URL, params={"count": "true", "q": q,
+                                      "sr": f"|{sort}|{offset}|{limit_per_page}"})
+            if not r:
+                break
+            j = r.json()
+            total = j.get("Count", 0)
+            rows = j.get("SearchResults", [])
+            if not rows:
+                break
+            for x in rows:
+                seen.setdefault(x["Id"], x)
+            offset += limit_per_page
+        if total is not None and len(seen) >= total:
             break
-        rows = r.json().get("SearchResults", [])
-        if not rows:
-            break
-        out += rows
-        offset += limit_per_page
-    return out
+    out = [x for x in seen.values() if (x.get("Year") or 0) >= year_from * 100]
+    return out[:max_cars]
+
+
+def get_detail(cid):
+    """상세 API가 막히면(클라우드 IP 등) 상세 페이지 HTML의 __PRELOADED_STATE__ 를 읽음."""
+    r = get(DETAIL_URL.format(id=cid))
+    if r:
+        try:
+            return r.json()
+        except ValueError:
+            pass
+    r = get(f"https://fem.encar.com/cars/detail/{cid}")
+    if not r:
+        return None
+    k = r.text.find("__PRELOADED_STATE__ = ")
+    if k < 0:
+        return None
+    st, _ = json.JSONDecoder().raw_decode(r.text[k + len("__PRELOADED_STATE__ = "):])
+    return st.get("cars", {}).get("base")
 
 
 def text_hits(detail):
@@ -74,10 +105,9 @@ def logo_score(img_bytes):
 
 def check_car(row, min_logo):
     cid = row["Id"]
-    r = get(DETAIL_URL.format(id=cid))
-    if not r:
+    d = get_detail(cid)
+    if not d:
         return None
-    d = r.json()
     hits = text_hits(d)
     photos = [p["path"] for p in d.get("photos", [])]
     best, best_photo = 0.0, ""
