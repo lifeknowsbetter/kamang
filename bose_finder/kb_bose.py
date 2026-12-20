@@ -1,108 +1,196 @@
-#!/usr/bin/env python3
-"""KB차차차에서 SM3/SM5 BOSE 스피커 차량 후보 찾기 (본인 PC에서 실행).
+"""KB차차차 SM3/SM5 BOSE 후보 수집기 (사용자 PC에서 실행).
 
-KB차차차는 클라우드 서버 IP를 차단해서, 브라우저 창을 띄워 사람이 직접 조건을 거는 방식입니다.
-  1) 스크립트를 실행하면 크롬(Chromium) 창이 열립니다.
-  2) 창에서 제조사 르노코리아(삼성) → 모델 SM3 또는 SM5, 연식 2009년~ 으로 검색하고
-     결과 목록 페이지를 1페이지부터 끝까지 넘겨 주세요. (보이는 매물 링크를 자동으로 모읍니다)
-     SM3, SM5 둘 다 하려면 이어서 다른 모델도 검색해 페이지를 넘기면 됩니다.
-  3) 다 넘겼으면 터미널에서 Enter → 각 매물 상세 페이지의 글·사진을 검사합니다.
-판정은 encar_bose.py 와 같습니다: 글에 '보스/BOSE' 문구, 사진에 BOSE 로고(템플릿 매칭).
-결과: kb_bose_results.csv
+사용법:
+    python kb_bose.py            # SM3, SM5 순서대로
+    python kb_bose.py --max-cars 150
 
-준비: pip install -r requirements.txt playwright && playwright install chromium
-실행: python kb_bose.py
+동작:
+ 1) 브라우저가 열리면 직접 '르노코리아 > SM3 > (세대 선택)'까지 검색해 목록을 띄우고,
+    터미널에 모델명(SM3 등)을 입력 후 Enter. 세대/모델마다 반복, 끝나면 빈 Enter.
+ 2) 주소의 makerCode/classCode/carCode/modelCode 로 실제 목록 API(list.empty)를
+    페이지별로 불러 매물 번호를 모읍니다. ('최근 본 차', 광고 링크가 섞이지 않음)
+ 3) LPG/디젤/전기/택시, 2009년 미만, PE 등급은 목록 단계에서 제외합니다.
+ 4) 매물 상세를 열어 본문에서 BOSE/보스 문구를 찾고 사진 주소를 모읍니다.
+ 5) kb_bose_results.csv 와 kb_review.html(사진 갤러리)을 만듭니다.
+    kb_review.html 을 열어 문짝 스피커의 BOSE 은색 엠블럼을 눈으로 확인하세요.
 """
-import argparse, csv, re, sys, threading
-from pathlib import Path
+import argparse
+import csv
+import html
+import re
+import sys
+from urllib.parse import urlparse, parse_qsl
 
 from playwright.sync_api import sync_playwright
 
-import encar_bose as eb  # text 정규식, logo_score 재사용
+BASE = "https://www.kbchachacha.com"
+LIST_URL = BASE + "/public/search/list.empty"
+DETAIL_URL = BASE + "/public/car/detail.kbc?carSeq={}"
 
-HERE = Path(__file__).parent
-START = "https://www.kbchachacha.com/public/search/main.kbc"
-# 상세 페이지 링크에 들어 있는 차량 번호 (예: .../car/detail.kbc?carSeq=12345678)
-SEQ_RE = re.compile(r"carSeq=(\d+)")
-DETAIL = "https://www.kbchachacha.com/public/car/detail.kbc?carSeq={seq}"
-
-
-def collect(page, seqs):
-    try:
-        html = page.content()
-    except Exception:
-        return
-    new = set(SEQ_RE.findall(html)) - seqs
-    if new:
-        seqs |= new
-        print(f"  매물 {len(seqs)}대 수집 (+{len(new)})", flush=True)
+EXCLUDE_RE = re.compile(r"LPG|LPi|엘피|디젤|전기|택시|EV", re.I)
+PE_RE = re.compile(r"(?<![A-Za-z])PE(?![A-Za-z])")
+BOSE_RE = re.compile(r"보스|bose", re.I)
+BAD_IMG = re.compile(r"banner|logo|icon|noimage|no_image|btn|/common/|sprite|blank|loading", re.I)
 
 
-def check(page, seq, min_logo):
-    url = DETAIL.format(seq=seq)
-    try:
-        page.goto(url, wait_until="networkidle", timeout=60000)
-    except Exception:
-        return None
-    text = page.inner_text("body")
-    hits = sorted({m.group(0) for m in eb.TEXT_RE.finditer(text)})
-    title = (page.title() or "").strip()
-    # 매물 사진 (아이콘·배너 제외: 실제 표시 크기가 큰 이미지만)
-    srcs = page.eval_on_selector_all(
-        "img", "els => els.filter(e => e.naturalWidth >= 300).map(e => e.currentSrc || e.src)")
-    best, best_src = 0.0, ""
-    for src in dict.fromkeys(srcs):
-        r = eb.get(src)
-        if not r:
-            continue
-        sc = eb.logo_score(r.content)
-        if sc > best:
-            best, best_src = sc, src
-    if not hits and best < min_logo:
-        return None
-    return {"seq": seq, "title": title, "text_hits": "/".join(hits),
-            "logo_score": round(best, 3), "best_photo": best_src, "url": url}
+def params_from_url(url):
+    frag = urlparse(url).fragment  # '!?page=1&makerCode=...'
+    q = frag.split("?", 1)[1] if "?" in frag else urlparse(url).query
+    return {k: v for k, v in parse_qsl(q) if k != "page"}
+
+
+def year_ok(text):
+    m = re.search(r"(?<!\d)(\d{2})\s*년", text)
+    if m:
+        yy = int(m.group(1))
+        year = 2000 + yy if yy < 80 else 1900 + yy
+        return year >= 2009
+    m = re.search(r"(20\d{2})", text)
+    if m:
+        return int(m.group(1)) >= 2009
+    return True
+
+
+def fetch_list(lp, params, max_pages=80):
+    found = {}
+    for pg in range(1, max_pages + 1):
+        q = "&".join([f"page={pg}"] + [f"{k}={v}" for k, v in params.items()])
+        lp.goto(f"{LIST_URL}?{q}", wait_until="domcontentloaded")
+        lp.wait_for_timeout(600)
+        items = lp.evaluate(
+            """() => {
+              const out = {};
+              document.querySelectorAll('a[href*="carSeq="]').forEach(a => {
+                const m = a.href.match(/carSeq=(\\d+)/); if (!m) return;
+                let el = a, txt = '';
+                for (let i = 0; i < 6 && el; i++) {
+                  el = el.parentElement;
+                  if (el && el.innerText && el.innerText.length > 30) { txt = el.innerText; break; }
+                }
+                const prev = out[m[1]] || '';
+                out[m[1]] = (txt.length > prev.length ? txt : prev).replace(/\\s+/g, ' ').slice(0, 400);
+              });
+              return out;
+            }"""
+        )
+        new = {k: v for k, v in items.items() if k not in found}
+        print(f"   page {pg}: 링크 {len(items)}개, 새 매물 {len(new)}개")
+        if not new:
+            break
+        found.update(new)
+    return found
+
+
+def scrape_detail(page, seq):
+    page.goto(DETAIL_URL.format(seq), wait_until="domcontentloaded")
+    page.wait_for_timeout(1200)
+    h = page.evaluate("document.body.scrollHeight") or 0
+    for y in range(0, min(h, 12000), 700):  # 지연 로딩 사진을 깨운다
+        page.evaluate(f"window.scrollTo(0,{y})")
+        page.wait_for_timeout(120)
+    title = page.title()
+    text = page.evaluate("document.body.innerText") or ""
+    imgs = page.evaluate(
+        """() => {
+          const s = new Set();
+          document.querySelectorAll('img').forEach(i => {
+            for (const a of ['src','data-src','data-original','data-lazy']) {
+              const v = i.getAttribute(a);
+              if (v && /^(https?:)?\\/\\//.test(v)) s.add(v.startsWith('//') ? 'https:' + v : v);
+            }
+          });
+          return [...s];
+        }"""
+    )
+    return title, text, [u for u in imgs if not BAD_IMG.search(u)]
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--min-logo", type=float, default=0.55)
-    ap.add_argument("--out", default=str(HERE / "kb_bose_results.csv"))
-    a = ap.parse_args()
-    if eb.cv2 is None:
-        sys.exit("opencv 가 필요합니다: pip install -r requirements.txt")
+    ap.add_argument("--max-cars", type=int, default=400)
+    ap.add_argument("--keep-pe", action="store_true", help="PE 등급도 포함")
+    args = ap.parse_args()
 
-    seqs = set()
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
-        page = browser.new_page(locale="ko-KR")
-        page.goto(START)
-        print("브라우저에서 조건을 걸고 목록 페이지를 끝까지 넘긴 뒤, 여기서 Enter 를 누르세요.")
-        done = threading.Event()
-        threading.Thread(target=lambda: (input(), done.set()), daemon=True).start()
-        while not done.is_set():
-            collect(page, seqs)
-            page.wait_for_timeout(1500)
-        collect(page, seqs)
-        print(f"총 {len(seqs)}대 검사 시작", flush=True)
+        br = p.chromium.launch(headless=False)
+        ctx = br.new_context(locale="ko-KR", viewport={"width": 1280, "height": 720})
+        page = ctx.new_page()
+        page.goto(BASE + "/public/search/main.kbc", wait_until="domcontentloaded")
 
-        results = []
-        for i, seq in enumerate(sorted(seqs), 1):
-            res = check(page, seq, a.min_logo)
-            if res:
-                results.append(res)
-                print(f"  후보: {res['url']} text={res['text_hits']} logo={res['logo_score']}", flush=True)
-            if i % 20 == 0:
-                print(f"  진행 {i}/{len(seqs)}", flush=True)
-        browser.close()
+        cars = {}
+        while True:
+            label = input("\n[검색] 브라우저에서 모델/세대를 선택해 목록이 뜨면 모델명(SM3 또는 SM5)을 "
+                          "입력하고 Enter (모두 끝났으면 그냥 Enter): ").strip()
+            if not label:
+                break
+            params = params_from_url(page.url)
+            print("   검색 조건:", params)
+            if "makerCode" not in params:
+                print("   !! 주소에 검색 조건이 없습니다. 목록을 먼저 띄워 주세요.")
+                continue
+            lp = ctx.new_page()
+            got = fetch_list(lp, params)
+            lp.close()
+            kept = skipped = 0
+            for seq, txt in got.items():
+                if EXCLUDE_RE.search(txt) or not year_ok(txt) or (not args.keep_pe and PE_RE.search(txt)):
+                    skipped += 1
+                    continue
+                cars.setdefault(seq, (label, txt))
+                kept += 1
+            print(f"   -> 유지 {kept} / 제외(LPG·디젤·전기·택시·2009 미만·PE) {skipped}")
 
-    results.sort(key=lambda x: (bool(x["text_hits"]), x["logo_score"]), reverse=True)
-    if results:
-        with open(a.out, "w", newline="", encoding="utf-8-sig") as f:
-            w = csv.DictWriter(f, fieldnames=results[0].keys())
-            w.writeheader(); w.writerows(results)
-    print(f"완료: 후보 {len(results)}대 -> {a.out}")
+        seqs = list(cars)[: args.max_cars]
+        print(f"\n상세 확인 대상: {len(seqs)}대")
+        rows = []
+        for n, seq in enumerate(seqs, 1):
+            label, ltxt = cars[seq]
+            try:
+                title, text, imgs = scrape_detail(page, seq)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{n}/{len(seqs)}] {seq} 실패: {e}")
+                continue
+            if len(text) < 300 or "carSeq=" not in page.url:
+                print(f"[{n}/{len(seqs)}] {seq} 열리지 않음 - 건너뜀")
+                continue
+            hit = BOSE_RE.search(text)
+            snippet = ""
+            if hit:
+                s = max(0, hit.start() - 40)
+                snippet = text[s: hit.end() + 40].replace("\n", " ")
+            rows.append({
+                "carSeq": seq, "모델": label, "목록정보": ltxt,
+                "BOSE문구": "Y" if hit else "", "문구주변": snippet,
+                "사진수": len(imgs), "링크": DETAIL_URL.format(seq), "imgs": imgs,
+            })
+            print(f"[{n}/{len(seqs)}] {seq} {label} 사진 {len(imgs)}장" + ("  <-- BOSE 문구!" if hit else ""))
+            if n == 1:
+                with open("kb_detail_sample.html", "w", encoding="utf-8") as f:
+                    f.write(page.content())
+        br.close()
+
+    rows.sort(key=lambda r: (r["BOSE문구"] != "Y", r["carSeq"]))
+    cols = ["carSeq", "모델", "BOSE문구", "문구주변", "사진수", "목록정보", "링크"]
+    with open("kb_bose_results.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+    with open("kb_review.html", "w", encoding="utf-8") as f:
+        f.write("<meta charset=utf-8><style>body{font-family:sans-serif}img{height:150px;margin:2px}"
+                "section{border-top:2px solid #333;margin:10px 0}.hit{background:#fff3b0}</style>")
+        f.write(f"<h2>KB차차차 SM3/SM5 후보 {len(rows)}대 - 문짝 스피커의 BOSE 엠블럼을 확인하세요</h2>")
+        for r in rows:
+            cls = "hit" if r["BOSE문구"] else ""
+            note = ("<b>[본문 BOSE: " + html.escape(r["문구주변"]) + "]</b>") if r["BOSE문구"] else ""
+            f.write(f"<section class='{cls}'><b>{html.escape(r['모델'])}</b> "
+                    f"<a href='{r['링크']}' target=_blank>{r['carSeq']}</a> "
+                    f"{html.escape(r['목록정보'][:160])} {note}<br>")
+            for u in r["imgs"][:60]:
+                f.write(f"<a href='{html.escape(u)}' target=_blank><img loading=lazy src='{html.escape(u)}'></a>")
+            f.write("</section>")
+    print(f"\n완료: {len(rows)}대 -> kb_bose_results.csv, kb_review.html")
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
