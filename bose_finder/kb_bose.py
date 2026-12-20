@@ -18,6 +18,8 @@ import argparse
 import csv
 import html
 import json
+import random
+import time
 import re
 import sys
 from urllib.parse import urlparse, parse_qsl
@@ -176,16 +178,30 @@ def main():
         seqs = list(cars)[: args.max_cars]
         print(f"\n상세 확인 대상: {len(seqs)}대")
         rows = []
+        fails = 0
         for n, seq in enumerate(seqs, 1):
             label, ltxt = cars[seq]
-            try:
-                title, text, imgs = scrape_detail(page, seq)
-            except Exception as e:  # noqa: BLE001
-                print(f"[{n}/{len(seqs)}] {seq} 실패: {e}")
+            title = text = ""
+            imgs = []
+            ok = False
+            for attempt in range(2):
+                time.sleep(random.uniform(1.0, 2.0))
+                try:
+                    title, text, imgs = scrape_detail(page, seq)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{n}/{len(seqs)}] {seq} 예외: {e}")
+                if len(text) >= 300 and "carSeq=" in page.url:
+                    ok = True
+                    break
+            if not ok:
+                fails += 1
+                print(f"[{n}/{len(seqs)}] {seq} 열리지 않음 (글자 {len(text)}, 제목 '{title[:30]}', 주소 {page.url[-40:]})")
+                if fails >= 3:
+                    input("   연속으로 열리지 않습니다. KB가 차단했을 수 있어요. 다른 탭에서 KB 상세 페이지가 "
+                          "열리는지 확인하고, 열리면(필요하면 잠시 기다린 뒤) 여기서 Enter: ")
+                    fails = 0
                 continue
-            if len(text) < 300 or "carSeq=" not in page.url:
-                print(f"[{n}/{len(seqs)}] {seq} 열리지 않음 - 건너뜀")
-                continue
+            fails = 0
             if EXCLUDE_RE.search(title) or "가솔린" not in title:
                 print(f"[{n}/{len(seqs)}] {seq} 연료 제외: {title[:40]}")
                 continue
