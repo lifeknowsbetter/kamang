@@ -7,6 +7,10 @@
   3) 1·2 어느 쪽도 아니면 제외
 결과: bose_results.csv  (score 높은 순). 마지막은 반드시 사진 눈으로 확인하세요.
 
+주의(2026-12 검증): 2) 사진 템플릿 매칭은 쓸모가 없었습니다. BOSE 아닌 차도 0.7~0.9점이
+나와(계기판 글씨, 안전벨트 버클 등) 실제 BOSE 사진과 구분되지 않습니다. 검색·상세 조회와
+1) 문구 검색은 정상입니다. 확정 목록은 encar_bose_verified.csv 참고(문 사진 눈 확인).
+
 사용: pip install -r requirements.txt && python encar_bose.py --max-cars 300
 """
 import argparse, csv, json, re, sys, time, concurrent.futures as cf
