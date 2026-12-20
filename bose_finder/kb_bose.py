@@ -116,11 +116,28 @@ def scrape_detail(page, seq):
     return title, text, imgs
 
 
+CACHE = "kb_cache.json"
+
+
+def load_cache():
+    try:
+        with open(CACHE, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return {"cars": {}, "done": {}}
+
+
+def save_cache(c):
+    with open(CACHE, "w", encoding="utf-8") as f:
+        json.dump(c, f, ensure_ascii=False)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-cars", type=int, default=400)
     ap.add_argument("--cdp", default="http://127.0.0.1:9222", help="내 Chrome 의 디버그 주소")
     ap.add_argument("--all-grades", action="store_true", help="LE/RE 외 등급도 포함")
+    ap.add_argument("--refresh", action="store_true", help="저장된 목록을 무시하고 다시 수집")
     ap.add_argument("--keep-pe", action="store_true", help="PE 등급도 포함")
     args = ap.parse_args()
 
@@ -159,8 +176,12 @@ def main():
             print("!! SM3/SM5 코드를 못 찾았습니다. 알려진 SM3(1209)만 사용합니다.")
             classes = {"1209": "SM3"}
 
-        cars = {}
-        for code, label in classes.items():
+        cache = load_cache()
+        cars = {k: tuple(v) for k, v in cache.get("cars", {}).items()}
+        use_cache = bool(cars) and not args.refresh
+        if use_cache:
+            print(f"저장된 목록 {len(cars)}대를 사용합니다 (새로 모으려면 --refresh).")
+        for code, label in ([] if use_cache else classes.items()):
             params = {"makerCode": "105", "classCode": code}
             print(f"\n[{label}] 목록 수집 (classCode={code})")
             lp = ctx.new_page()
@@ -176,6 +197,9 @@ def main():
                 kept += 1
             print(f"   -> 유지 {kept} / 제외(LPG·디젤·전기·택시·2009 미만·PE) {skipped}")
 
+        if not use_cache:
+            cache["cars"] = cars
+            save_cache(cache)
         page.close()
         page = ctx.new_page()
         page.route("**/*", _block)  # 광고/폰트/미디어만 차단
@@ -185,6 +209,11 @@ def main():
         fails = 0
         for n, seq in enumerate(seqs, 1):
             label, ltxt = cars[seq]
+            if seq in cache["done"]:
+                if cache["done"][seq]:
+                    rows.append(cache["done"][seq])
+                print(f"[{n}/{len(seqs)}] {seq} 이미 확인함 - 건너뜀")
+                continue
             title = text = ""
             imgs = []
             ok = False
@@ -208,17 +237,22 @@ def main():
             fails = 0
             if EXCLUDE_RE.search(title) or "가솔린" not in title:
                 print(f"[{n}/{len(seqs)}] {seq} 연료 제외: {title[:40]}")
+                cache["done"][seq] = None
+                save_cache(cache)
                 continue
             hit = BOSE_RE.search(text)
             snippet = ""
             if hit:
                 s = max(0, hit.start() - 40)
                 snippet = text[s: hit.end() + 40].replace("\n", " ")
-            rows.append({
+            row = {
                 "carSeq": seq, "모델": label, "제목": title, "목록정보": ltxt,
                 "BOSE문구": "Y" if hit else "", "문구주변": snippet,
                 "사진수": len(imgs), "링크": DETAIL_URL.format(seq), "imgs": imgs,
-            })
+            }
+            rows.append(row)
+            cache["done"][seq] = row
+            save_cache(cache)
             print(f"[{n}/{len(seqs)}] {seq} {label} 사진 {len(imgs)}장" + ("  <-- BOSE 문구!" if hit else ""))
             if n == 1:
                 with open("kb_detail_sample.html", "w", encoding="utf-8") as f:
