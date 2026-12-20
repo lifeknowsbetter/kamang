@@ -51,8 +51,19 @@ def main():
         br = p.chromium.launch(headless=False)
         page = br.new_page(locale="ko-KR")
         reqs = []
-        page.on("response", lambda r: reqs.append((r.request.method, r.url, r.headers.get("content-type", ""), r.request.post_data))
-                if r.request.resource_type in ("xhr", "fetch") else None)
+        def on_response(r):
+            try:
+                if r.request.resource_type not in ("xhr", "fetch"):
+                    return
+                try:
+                    body = r.request.post_data  # 바이너리 본문이면 디코딩 오류가 나서 건너뜀
+                except Exception:
+                    body = "(binary)"
+                reqs.append((r.request.method, r.url, r.headers.get("content-type", ""), body))
+            except Exception:
+                pass
+
+        page.on("response", on_response)
         page.goto(START)
         input("\n[1단계] 브라우저에서 SM3 를 검색해 결과 목록이 보이면 여기서 Enter ... ")
         page.wait_for_timeout(1500)
