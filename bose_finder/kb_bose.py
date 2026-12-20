@@ -29,6 +29,7 @@ LIST_URL = BASE + "/public/search/list.empty"
 DETAIL_URL = BASE + "/public/car/detail.kbc?carSeq={}"
 
 EXCLUDE_RE = re.compile(r"LPG|LPi|엘피|디젤|전기|택시|EV", re.I)
+GRADE_RE = re.compile(r"(?<![A-Za-z])(LE|RE)(?![A-Za-z])")
 PE_RE = re.compile(r"(?<![A-Za-z])PE(?![A-Za-z])")
 BOSE_RE = re.compile(r"보스|bose", re.I)
 BAD_IMG = re.compile(r"banner|logo|icon|noimage|no_image|btn|/common/|sprite|blank|loading", re.I)
@@ -84,11 +85,10 @@ def fetch_list(lp, params, max_pages=80):
 
 def scrape_detail(page, seq):
     page.goto(DETAIL_URL.format(seq), wait_until="domcontentloaded")
-    page.wait_for_timeout(1200)
-    h = page.evaluate("document.body.scrollHeight") or 0
-    for y in range(0, min(h, 12000), 700):  # 지연 로딩 사진을 깨운다
-        page.evaluate(f"window.scrollTo(0,{y})")
-        page.wait_for_timeout(120)
+    try:
+        page.wait_for_selector("img[src*='/IMG/carimg/']", timeout=4000)
+    except Exception:  # noqa: BLE001
+        page.wait_for_timeout(300)
     title = page.title()
     text = page.evaluate("document.body.innerText") or ""
     imgs = page.evaluate(
@@ -111,6 +111,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-cars", type=int, default=400)
     ap.add_argument("--cdp", default="http://localhost:9222", help="내 Chrome 의 디버그 주소")
+    ap.add_argument("--all-grades", action="store_true", help="LE/RE 외 등급도 포함")
     ap.add_argument("--keep-pe", action="store_true", help="PE 등급도 포함")
     args = ap.parse_args()
 
@@ -123,6 +124,13 @@ def main():
             print(f"CDP 연결 실패({e}) -> 별도 Chromium 을 엽니다.")
             br = p.chromium.launch(headless=False)
             ctx = br.new_context(locale="ko-KR", viewport={"width": 1280, "height": 720})
+        def _block(route):
+            r = route.request
+            if r.resource_type in ("image", "media", "font") or any(
+                    d in r.url for d in ("google", "doubleclick", "facebook", "naver", "kakao")):
+                return route.abort()
+            return route.continue_()
+
         page = ctx.new_page()
         page.goto(BASE + "/public/search/main.kbc#!?page=1&makerCode=105", wait_until="domcontentloaded")
         page.wait_for_timeout(4000)
@@ -151,13 +159,17 @@ def main():
             lp.close()
             kept = skipped = 0
             for seq, txt in got.items():
-                if EXCLUDE_RE.search(txt) or not year_ok(txt) or (not args.keep_pe and PE_RE.search(txt)):
+                if (EXCLUDE_RE.search(txt) or not year_ok(txt) or (not args.keep_pe and PE_RE.search(txt))
+                        or (not args.all_grades and not GRADE_RE.search(txt) and not BOSE_RE.search(txt))):
                     skipped += 1
                     continue
                 cars.setdefault(seq, (label, txt))
                 kept += 1
             print(f"   -> 유지 {kept} / 제외(LPG·디젤·전기·택시·2009 미만·PE) {skipped}")
 
+        page.close()
+        page = ctx.new_page()
+        page.route("**/*", _block)  # 상세 단계에서는 사진 로딩을 막아 속도 향상(주소만 필요)
         seqs = list(cars)[: args.max_cars]
         print(f"\n상세 확인 대상: {len(seqs)}대")
         rows = []
