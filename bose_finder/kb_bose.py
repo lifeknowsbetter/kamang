@@ -17,6 +17,7 @@
 import argparse
 import csv
 import html
+import json
 import re
 import sys
 from urllib.parse import urlparse, parse_qsl
@@ -197,6 +198,8 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
+    with open("kb_photos.json", "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False)
     with open("kb_review.html", "w", encoding="utf-8") as f:
         f.write("<meta charset=utf-8><style>body{font-family:sans-serif}img{height:150px;margin:2px}"
                 "section{border-top:2px solid #333;margin:10px 0}.hit{background:#fff3b0}</style>")
