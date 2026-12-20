@@ -109,43 +109,42 @@ def scrape_detail(page, seq):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-cars", type=int, default=400)
+    ap.add_argument("--cdp", default="http://localhost:9222", help="내 Chrome 의 디버그 주소")
     ap.add_argument("--keep-pe", action="store_true", help="PE 등급도 포함")
     args = ap.parse_args()
 
     with sync_playwright() as p:
-        br = p.chromium.launch(headless=False)
-        ctx = br.new_context(locale="ko-KR", viewport={"width": 1280, "height": 720})
+        try:
+            br = p.chromium.connect_over_cdp(args.cdp)
+            ctx = br.contexts[0]
+            print("내 Chrome(CDP)에 연결했습니다.")
+        except Exception as e:  # noqa: BLE001
+            print(f"CDP 연결 실패({e}) -> 별도 Chromium 을 엽니다.")
+            br = p.chromium.launch(headless=False)
+            ctx = br.new_context(locale="ko-KR", viewport={"width": 1280, "height": 720})
         page = ctx.new_page()
-        page.goto(BASE + "/public/search/main.kbc", wait_until="domcontentloaded")
+        page.goto(BASE + "/public/search/main.kbc#!?page=1&makerCode=105", wait_until="domcontentloaded")
+        page.wait_for_timeout(4000)
+        classes = page.evaluate(
+            """() => {
+              const out = {};
+              document.querySelectorAll('a[href*="setClassCode"]').forEach(a => {
+                const m = a.getAttribute('href').match(/setClassCode\\('(\\d+)'\\)/);
+                const t = (a.innerText || '').trim().replace(/\\s+/g, ' ');
+                if (m && /^SM[35](?!\\d)/.test(t)) out[m[1]] = t;
+              });
+              return out;
+            }"""
+        )
+        print("찾은 모델 코드:", classes)
+        if not classes:
+            print("!! SM3/SM5 코드를 못 찾았습니다. 알려진 SM3(1209)만 사용합니다.")
+            classes = {"1209": "SM3"}
 
         cars = {}
-        while True:
-            label = input("\n[검색] 브라우저에서 모델/세대를 선택해 목록이 뜨면 모델명(SM3 또는 SM5)을 "
-                          "입력하고 Enter (모두 끝났으면 그냥 Enter): ").strip()
-            if not label:
-                if cars:
-                    break
-                print("   아직 모은 매물이 없습니다. 모델을 검색한 뒤 'SM3'처럼 입력하세요.")
-                continue
-            params = {}
-            urls = []
-            for pg_ in ctx.pages:
-                try:
-                    u = pg_.evaluate("location.href")
-                except Exception:  # noqa: BLE001
-                    u = pg_.url
-                urls.append(u)
-                if "makerCode" in u:
-                    params = params_from_url(u)
-                    page = pg_
-                    break
-            print("   검색 조건:", params)
-            if "makerCode" not in params:
-                print("   !! 브라우저 주소에서 검색 조건(makerCode)을 못 찾았습니다. 현재 열린 주소:")
-                for u in urls:
-                    print("     ", u)
-                print("   -> 브라우저에서 르노코리아 > SM3 > 세대를 클릭해 목록이 보이게 한 뒤 다시 입력하세요.")
-                continue
+        for code, label in classes.items():
+            params = {"makerCode": "105", "classCode": code}
+            print(f"\n[{label}] 목록 수집 (classCode={code})")
             lp = ctx.new_page()
             got = fetch_list(lp, params)
             lp.close()
@@ -188,6 +187,7 @@ def main():
             if n == 1:
                 with open("kb_detail_sample.html", "w", encoding="utf-8") as f:
                     f.write(page.content())
+        page.close()
         br.close()
 
     rows.sort(key=lambda r: (r["BOSE문구"] != "Y", r["carSeq"]))
